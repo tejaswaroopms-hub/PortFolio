@@ -86,15 +86,23 @@
 
   /* ---------- Header ---------- */
   html { scroll-padding-top: 96px; }
+  /* in the hero: a normal full-width bar (absolute, so switching to fixed never shifts the page) */
   .hero > .nav {
-    position: fixed; z-index: 40; top: 14px; left: 50%; translate: -50% 0;
-    width: calc(100% - 2 * var(--pad-x) + 24px); max-width: 1400px;
+    position: absolute; z-index: 40; top: 0; left: 0; right: 0;
     display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 18px var(--pad-x); border-bottom: 1px solid var(--line);
+  }
+  /* past the hero: a floating, blurred pill pinned to the top */
+  .hero > .nav.is-stuck {
+    position: fixed; top: 12px; left: 50%; right: auto; translate: -50% 0;
+    width: calc(100% - 2 * var(--pad-x) + 24px); max-width: 1400px;
     padding: 8px 8px 8px 12px; border: 1px solid var(--line); border-radius: 999px;
     background: color-mix(in srgb, var(--bg) 62%, transparent);
     -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
     box-shadow: 0 12px 40px -18px rgba(0,0,0,.35);
+    animation: navDrop .55s var(--ease-out) both;
   }
+  @keyframes navDrop { from { opacity: 0; transform: translateY(-130%); } to { opacity: 1; transform: none; } }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .brand__mark { width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 16px; letter-spacing: .04em; font-stretch: 75%; }
   .brand__name { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
@@ -119,7 +127,21 @@
   .theme-toggle:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
 
   /* ---------- Main ---------- */
-  .hero__main { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: clamp(24px, 3.4vw, 44px); padding: clamp(96px, 8vw, 116px) var(--pad-x) clamp(40px, 6vw, 96px); }
+  .hero__main { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; align-items: center; gap: clamp(32px, 4vw, 56px); padding: clamp(104px, 9vw, 124px) var(--pad-x) clamp(40px, 6vw, 96px); }
+  .hero__copy { display: flex; flex-direction: column; gap: clamp(22px, 2.8vw, 36px); min-width: 0; }
+  @media (min-width: 1100px) { .hero__main { grid-template-columns: minmax(0, 1fr) clamp(300px, 24vw, 380px); } }
+
+  /* proof panel (right side of the hero) */
+  .proof { display: flex; flex-direction: column; gap: 22px; padding: clamp(22px, 2vw, 28px); border: 1px solid var(--line); border-radius: 24px; background: color-mix(in srgb, var(--surface) 70%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .proof__label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .proof__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .proof__stat b { display: block; font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: clamp(44px, 4vw, 60px); line-height: .9; }
+  .proof__stat span { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+  .proof__flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .proof__flow span { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 500; }
+  .proof__flow i { font-style: normal; color: var(--accent); font-size: 13px; }
+  .proof__status { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; }
+  .proof__status .role__dot { flex: none; }
   .intro { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
   .role { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .role__dot { width: 8px; height: 8px; border-radius: 50%; background: #34C759; animation: pulse 2.2s infinite; }
@@ -145,7 +167,7 @@
   .star { width: .46em; height: .46em; color: var(--accent); animation: spin 14s linear infinite; }
 
   /* ---------- Bottom row ---------- */
-  .details { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 20px clamp(32px, 5vw, 72px); align-items: center; padding: 28px 0 clamp(24px, 3vw, 40px); border-top: 1px solid var(--line); }
+  .details { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: 0; }
   .pitch { margin: 0; max-width: 520px; font-size: 17px; line-height: 1.6; color: var(--muted); }
   .label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; }
   .work { display: flex; flex-direction: column; }
@@ -342,23 +364,23 @@
   .ai-card__mine p { margin: 8px 0 0; font-size: 17px; line-height: 1.5; }
   @media (max-width: 900px) { .ai__cards { grid-template-columns: 1fr; } }
 
-  /* ---------- Loader ---------- */
-  .loader { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(22px, 3vw, 44px) var(--pad-x) 0; background: var(--bg); color: var(--ink); transition: transform 1s cubic-bezier(.76, 0, .24, 1), border-radius 1s cubic-bezier(.76, 0, .24, 1); }
+  /* ---------- Loader (short: ~1s total) ---------- */
+  .loader { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(22px, 3vw, 44px) var(--pad-x) 0; background: var(--bg); color: var(--ink); transition: transform .6s cubic-bezier(.76, 0, .24, 1), border-radius .6s cubic-bezier(.76, 0, .24, 1); }
   .loader__row { display: flex; justify-content: space-between; gap: 24px; }
-  .loader__row--bot { position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: 2px; align-items: flex-end; justify-content: space-between; padding-bottom: clamp(18px, 2.4vw, 34px); }
-  .loader__num { margin-left: auto; text-align: right; }
+  .loader__row--bot { position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: 2px; align-items: flex-end; padding-bottom: clamp(18px, 2.4vw, 34px); }
   .loader__k { font: 500 12px/1.2 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
   .loader__k span, .loader__k i, .loader__dim { color: var(--muted); font-style: normal; }
-  .loader__num { display: inline-flex; align-items: flex-start; font: 800 clamp(110px, 20vw, 290px)/.8 var(--font-display); font-variant-numeric: tabular-nums; font-stretch: 75%; }
+  .loader__num { display: inline-flex; align-items: flex-start; margin-left: auto; font: 800 clamp(110px, 20vw, 290px)/.8 var(--font-display); font-variant-numeric: tabular-nums; font-stretch: 75%; }
   .loader__num sup { font: 800 clamp(26px, 3.2vw, 48px)/1 var(--font-display); color: var(--accent); margin: .04em 0 0 .06em; font-stretch: 75%; }
-  .loader__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; margin: 0 calc(var(--pad-x) * -1); background: var(--line); }
+  .loader__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line); }
   .loader__bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
-  .loader__in { opacity: 0; transform: translateY(14px); animation: ldIn .8s var(--ease-out) forwards; }
+  .loader__in { opacity: 0; transform: translateY(14px); animation: ldIn .4s var(--ease-out) forwards; }
   .loader.is-out { transform: translateY(-100%); border-radius: 0 0 48px 48px; }
-  .loader.is-out .loader__row { opacity: 0; transform: translateY(-40px); transition: opacity .45s ease, transform .7s cubic-bezier(.76, 0, .24, 1); }
+  .loader.is-out .loader__row { opacity: 0; transform: translateY(-40px); transition: opacity .3s ease, transform .5s cubic-bezier(.76, 0, .24, 1); }
   html.is-loading { overflow: hidden; }
   html.is-loading .hero * { animation-play-state: paused !important; }
   @keyframes ldIn { to { opacity: 1; transform: none; } }
+
 
   /* ---------- Mobile menu ---------- */
   .menu-btn { display: none; position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; padding: 0; z-index: 60; transition: transform .35s var(--ease-out); }
@@ -612,7 +634,8 @@
     .menu-btn { display: block; }
   }
   @media (max-width: 640px) {
-    .hero > .nav { top: 10px; width: calc(100% - 20px); padding: 6px 6px 6px 8px; }
+    .hero > .nav { padding-top: 14px; padding-bottom: 14px; }
+    .hero > .nav.is-stuck { top: 10px; width: calc(100% - 20px); padding: 6px 6px 6px 8px; }
     .nav__links, .clock, .nav__icon, .nav__resume { display: none; }
     .menu-btn { display: block; }
     .contact__grid { grid-template-columns: 1fr; }
@@ -626,7 +649,8 @@
     .hero__main { padding-top: 96px; padding-bottom: 0; gap: 24px; }
     .intro { gap: 10px 16px; }
     .headline { font-size: clamp(34px, 11.4vw, 60px); }
-    .details { flex-direction: column; align-items: flex-start; gap: 24px; padding-top: 24px; }
+    .details { gap: 20px; }
+    .proof__stats { gap: 14px; }
     .ctas { justify-content: flex-start; }
     .btn { height: 48px; padding: 0 20px; }
     .foot { padding-top: 28px; }
@@ -698,6 +722,7 @@
   </header>
 
   <main class="hero__main">
+    <div class="hero__copy">
     <div class="intro fade" style="animation-delay:.25s">
       <span class="role"><span class="role__dot"></span>UI/UX designer</span>
       <span class="hello">hey, I’m Tejaswaroop
@@ -726,15 +751,28 @@
       </span></span>
     </h1>
 
-    <div class="details fade" style="animation-delay:.95s">
+    <div class="details fade" style="animation-delay:.7s">
       <p class="pitch">I turn multi-role, rule-heavy workflows, like law-firm case files, plant-floor dashboards and hiring journeys, into interfaces people trust from day one.</p>
-
-
       <div class="ctas">
-        <a class="btn btn--primary" href="Tejaswaroop-Resume.pdf" target="_blank" rel="noopener">View resume
+        <a class="btn btn--primary" href="#projects">View selected work
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        <a class="btn btn--ghost" href="Tejaswaroop-Resume.pdf" target="_blank" rel="noopener">View resume
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </div>
     </div>
+    </div>
+
+    <aside class="proof fade" style="animation-delay:.85s" aria-label="At a glance">
+      <span class="proof__label">At a glance</span>
+      <div class="proof__stats">
+        <div class="proof__stat"><b>04</b><span>Selected products</span></div>
+        <div class="proof__stat"><b>03</b><span>Industries: legal, manufacturing, hiring</span></div>
+      </div>
+      <div class="proof__flow" aria-label="How I work: research, UX, UI, handoff">
+        <span>Research</span><i aria-hidden="true">→</i><span>UX</span><i aria-hidden="true">→</i><span>UI</span><i aria-hidden="true">→</i><span>Handoff</span>
+      </div>
+      <div class="proof__status"><span class="role__dot" aria-hidden="true"></span>Bengaluru · Open to full-time roles</div>
+    </aside>
   </main>
 
   <div class="foot fade" aria-hidden="true" style="animation-delay:1.2s">
@@ -1585,27 +1623,33 @@
     });
   }
 
-  /* ---------- Loader: counts to 100, then the curtain lifts ---------- */
+  /* ---------- Loader: quick count to 100 (~0.5s), then the curtain lifts (~0.6s) ---------- */
   const loader = document.getElementById('loader');
   if (loader) {
     const n = loader.querySelector('[data-ld-n]'), bar = loader.querySelector('[data-ld-bar]');
     const finish = () => { root.classList.remove('is-loading'); loader.remove(); measure(); readScroll(); };
-    if (reduceMotion) { setTimeout(finish, 200); }
+    if (reduceMotion) { finish(); }
     else {
-      let ready = document.readyState === 'complete';
-      if (!ready) window.addEventListener('load', () => { ready = true; }, { once: true });
-      const t0 = performance.now() + 150, DUR = 1100, MAX = 3500;
+      const t0 = performance.now(), DUR = 500;
       const ease = (t) => 1 - Math.pow(1 - t, 3);
       const tick = (now) => {
-        const el = Math.max(0, now - t0);
-        let k = ease(Math.min(1, el / DUR));
-        if (!ready && el < MAX) k = Math.min(k, .99);
+        const k = ease(Math.min(1, (now - t0) / DUR));
         n.textContent = Math.floor(k * 100); bar.style.transform = `scaleX(${k})`;
         if (k < 1) return requestAnimationFrame(tick);
-        setTimeout(() => { window.scrollTo(0, 0); loader.classList.add('is-out'); setTimeout(finish, 1000); setTimeout(() => root.classList.remove('is-loading'), 250); }, 180);
+        loader.classList.add('is-out');
+        setTimeout(() => root.classList.remove('is-loading'), 150);
+        setTimeout(finish, 600);
       };
       requestAnimationFrame(tick);
     }
+  }
+
+  /* ---------- Nav: sits in the hero, then floats once the hero has scrolled away ---------- */
+  const heroEl = document.querySelector('.hero'), navEl = heroEl && heroEl.querySelector('.nav');
+  if (heroEl && navEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => {
+      navEl.classList.toggle('is-stuck', !en.isIntersecting && en.boundingClientRect.top < 0);
+    }, { rootMargin: '-80px 0px 0px 0px' }).observe(heroEl);
   }
 
   /* ---------- Reveal on scroll ---------- */
