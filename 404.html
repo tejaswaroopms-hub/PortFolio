@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Tejaswaroop</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Ccircle cx="32" cy="32" r="32" fill="#151514"/%3E%3Ctext x="32" y="42" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="800" font-size="28" fill="#F3F1EC" letter-spacing="-1"%3ETS%3C/text%3E%3Ccircle cx="50" cy="14" r="5" fill="#E8431A"/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  // Work out the site root: on GitHub Pages project sites (user.github.io/Repo/) it is the first path segment.
+  (function () {
+    var seg = location.pathname.split('/').filter(Boolean)[0];
+    var base = (/\.github\.io$/.test(location.hostname) && seg) ? '/' + seg + '/' : '/';
+    window.SITE_BASE = base;
+    var s = document.createElement('style');
+    s.textContent = "@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:800;font-stretch:75%;src:url('" + base + "fonts/bricolage-grotesque-800-condensed.woff2') format('woff2');}";
+    document.head.appendChild(s);
+    var t = null;
+    try { t = localStorage.getItem('ts-theme'); } catch (e) {}
+    if (!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+    if (t) document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<style>
+  :root {
+    --bg: #F3F1EC; --surface: #FFFFFF; --ink: #151514; --muted: #5C5953;
+    --line: rgba(21, 21, 20, .13); --accent: #E8431A; --dot: rgba(21, 21, 20, .18);
+    --ease-out: cubic-bezier(.19, 1, .22, 1);
+    --pad-x: clamp(20px, 4.4vw, 64px);
+    --font-display: 'Bricolage Grotesque', 'Arial Narrow', sans-serif;
+    --font-serif: "Instrument Serif", Georgia, serif;
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  [data-theme="dark"] {
+    --bg: #0E0E0D; --surface: #1A1A18; --ink: #F2EFE9; --muted: #A6A29B;
+    --line: rgba(242, 239, 233, .14); --accent: #FF6B3D; --dot: rgba(242, 239, 233, .16);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; display: flex; flex-direction: column; min-height: 100vh;
+    background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(var(--dot) 1px, transparent 1.4px); background-size: 28px 28px;
+  }
+  a { color: inherit; }
+
+  .nav {
+    position: fixed; z-index: 10; top: 14px; left: 50%; translate: -50% 0;
+    width: calc(100% - 2 * var(--pad-x) + 24px); max-width: 1400px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 8px 8px 8px 12px; border: 1px solid var(--line); border-radius: 999px;
+    background: color-mix(in srgb, var(--bg) 62%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand__mark { width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 16px; letter-spacing: .04em; font-stretch: 75%; }
+  .brand__name { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  .nav__home { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 500; text-decoration: none; transition: transform .3s var(--ease-out); }
+  .nav__home:hover { transform: translateY(-2px); }
+
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(22px, 3vw, 36px); padding: 120px var(--pad-x) 64px; }
+  .role { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .role__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2.2s infinite; }
+
+  .code { margin: 0; font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: clamp(120px, 26vw, 360px); line-height: .8; letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1.5px var(--ink); animation: rise 1s var(--ease-out) both; }
+  .code span { color: var(--accent); -webkit-text-stroke: 0; font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+  h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-stretch: 75%; text-transform: uppercase; font-size: clamp(34px, 5vw, 72px); line-height: .92; animation: rise 1s .12s var(--ease-out) both; }
+  h1 em { font-family: var(--font-serif); font-weight: 400; text-transform: none; color: var(--accent); }
+  p { margin: 0; max-width: 52ch; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.55; color: var(--muted); animation: rise 1s .22s var(--ease-out) both; }
+  p code { font-family: var(--font-mono); font-size: .85em; color: var(--ink); word-break: break-all; }
+
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; animation: rise 1s .32s var(--ease-out) both; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; transition: transform .3s var(--ease-out), background .3s ease; }
+  .btn--solid { background: var(--ink); color: var(--bg); }
+  .btn--ghost { border: 1px solid var(--line); background: var(--surface); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:focus-visible, .nav__home:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 3px; }
+
+  footer { display: flex; justify-content: space-between; gap: 16px; padding: 20px var(--pad-x); border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  @media (max-width: 640px) {
+    .nav { top: 10px; width: calc(100% - 20px); padding: 6px 6px 6px 8px; }
+    .brand__name { display: none; }
+    footer span:last-child { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/" data-home aria-label="Tejaswaroop, home"><span class="brand__mark">TS</span><span class="brand__name">Tejaswaroop</span></a>
+  <a class="nav__home" href="/" data-home>Back home
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</header>
+
+<main>
+  <span class="role"><span class="role__dot"></span>Error 404 · Page not found</span>
+  <div class="code" aria-hidden="true">4<span>0</span>4</div>
+  <h1>This page took a <em>wrong turn.</em></h1>
+  <p>The link may be broken, or the page has moved. Nothing lives at <code id="path"></code>. Head back to the homepage or jump straight to the case studies.</p>
+  <div class="ctas">
+    <a class="btn btn--solid" href="/" data-home>Back to homepage
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    <a class="btn btn--ghost" href="/#projects" data-home="#projects">See my work</a>
+  </div>
+</main>
+
+<footer><span>© 2026 Tejaswaroop</span><span>UI/UX Designer · Bengaluru</span></footer>
+
+<script>
+  document.getElementById('path').textContent = location.pathname;
+  document.querySelectorAll('[data-home]').forEach(function (a) {
+    a.setAttribute('href', window.SITE_BASE + (a.getAttribute('data-home') || ''));
+  });
+</script>
+</body>
+</html>
