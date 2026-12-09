@@ -18,7 +18,7 @@
     if (t) document.documentElement.setAttribute('data-theme', t);
   })();
 </script>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Ccircle cx="32" cy="32" r="32" fill="#151514"/%3E%3Ctext x="32" y="42" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="800" font-size="28" fill="#F3F1EC" letter-spacing="-1"%3ETS%3C/text%3E%3Ccircle cx="50" cy="14" r="5" fill="#E8431A"/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg"><link rel="apple-touch-icon" href="assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@
   /* ---------- Nav (same as the site) ---------- */
   .nav { position: fixed !important; z-index: 40 !important; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px var(--pad-x); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .brand__mark { width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 16px; letter-spacing: .04em; font-stretch: 75%; }
+  .brand__mark { flex: none; display: block; width: 40px; height: 40px; border-radius: 9px; }
   .brand__name { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
   .nav__links { display: flex; gap: clamp(16px, 3vw, 44px); font-family: var(--font-mono); font-size: 16px; letter-spacing: .1em; text-transform: uppercase; }
   .nav__links a { text-decoration: none; opacity: .72; transition: opacity .2s; }
@@ -73,7 +73,7 @@
 
   /* ---------- Main: same layout as the hero ---------- */
   main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; align-items: center; gap: clamp(36px, 4vw, 56px); padding: clamp(112px, 10vw, 140px) var(--pad-x) clamp(40px, 5vw, 72px); }
-  @media (min-width: 1100px) { main { grid-template-columns: minmax(0, 1fr) clamp(360px, 30vw, 480px); } }
+  @media (min-width: 1100px) { main { grid-template-columns: minmax(0, 1fr) clamp(420px, 36vw, 600px); } }
   .copy { display: flex; flex-direction: column; gap: clamp(22px, 2.8vw, 36px); min-width: 0; }
   .intro { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
   .role { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
@@ -105,9 +105,9 @@
   /* ---------- Deck: same shuffling case-study cards as the hero ---------- */
   .side { position: relative; animation: fade .9s .7s var(--ease-out) both; }
   .side__label { display: block; margin-bottom: 8px; text-align: center; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .deck { --cw: clamp(200px, 17vw, 260px); position: relative; height: calc(var(--cw) * 1.4 + 90px); }
+  .deck { --cw: min(clamp(260px, 24vw, 360px), calc((100vh - 230px) / 1.4)); position: relative; height: calc(var(--cw) * 1.4 + 90px); }
   .deck__bg { position: absolute; left: 50%; top: 46%; translate: -50% -50%; font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: calc(var(--cw) * 1.25); line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--line); pointer-events: none; user-select: none; }
-  .pcard { --p: var(--i); position: absolute; left: 50%; bottom: 24px; z-index: calc(10 - var(--p)); width: var(--cw); aspect-ratio: 5 / 7; display: flex; flex-direction: column; gap: 8px; padding: 9px 9px 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: 0 24px 48px -26px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.06); transform-origin: 50% 100%; transform: translateX(calc(-50% + var(--p) * 16px)) translateY(calc(var(--p) * -14px)) rotate(calc(var(--p) * 3.5deg)) scale(calc(1 - var(--p) * .05)); transition: transform .75s cubic-bezier(.65, 0, .25, 1), box-shadow .4s ease, filter .6s ease, translate .4s var(--ease-out); }
+  .pcard { --p: var(--i); position: absolute; left: 50%; bottom: 24px; z-index: calc(10 - var(--p)); width: var(--cw); aspect-ratio: 5 / 7; display: flex; flex-direction: column; gap: 8px; padding: 9px 9px 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: 0 24px 48px -26px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.06); transform-origin: 50% 100%; transform: translateX(calc(-50% - 24px + var(--p) * 16px)) translateY(calc(var(--p) * -14px)) rotate(calc(var(--p) * 3.5deg)) scale(calc(1 - var(--p) * .05)); transition: transform .75s cubic-bezier(.65, 0, .25, 1), box-shadow .4s ease, filter .6s ease, translate .4s var(--ease-out); }
   .pcard:not(.is-front) { filter: brightness(.94); }
   [data-theme="dark"] .pcard:not(.is-front) { filter: brightness(.8); }
   .pcard.is-out { z-index: 20; transform: translateX(-135%) translateY(16px) rotate(-14deg); transition-duration: .45s; }
@@ -130,7 +130,7 @@
   @media (max-width: 900px) { .nav__links, .nav__resume { display: none; } }
   @media (max-width: 640px) {
     .nav { padding-top: 14px; padding-bottom: 14px; }
-    .deck { --cw: 52vw; }
+    .deck { --cw: min(66vw, 300px); }
     .pcard.is-out { transform: translateX(-115%) translateY(16px) rotate(-12deg); }
     .foot > span:nth-child(2) { display: none; }
     .btn { height: 48px; padding: 0 20px; }
@@ -149,7 +149,7 @@
   <canvas class="dots" aria-hidden="true"></canvas>
 
   <header class="nav">
-    <a class="brand" href="./" aria-label="Tejaswaroop, home"><span class="brand__mark">TS</span><span class="brand__name">Tejaswaroop</span></a>
+    <a class="brand" href="./" aria-label="Tejaswaroop, home"><img class="brand__mark" src="assets/logo.svg" alt="" width="40" height="40"><span class="brand__name">Tejaswaroop</span></a>
     <nav class="nav__links" aria-label="Primary">
       <a href="./#about">About</a><a href="./#projects">Work</a><a href="./#skills">Skills</a><a href="./#tools">Tools</a><a href="./#ai">AI</a><a href="./#contact">Contact</a>
     </nav>
@@ -195,25 +195,25 @@
         <span class="deck__bg" aria-hidden="true">404</span>
         <a class="pcard is-front" href="./#case-nyaytech" style="--i:0">
           <span class="pcard__corner">01</span>
-          <span class="pcard__img"><img src="assets/nyaytech.jpg" style="object-position: 50% 71%" alt=""></span>
+          <span class="pcard__img"><img src="assets/nyaytech.jpg" style="object-position: 56% 50%" alt=""></span>
           <span class="pcard__body"><span class="pcard__cat">Legal tech</span><span class="pcard__title">NyayTech</span></span>
           <span class="pcard__go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
         <a class="pcard" href="./#case-ifqm-dwm" style="--i:1">
           <span class="pcard__corner">02</span>
-          <span class="pcard__img"><img src="assets/ifqm-dwm.jpg" style="object-position: 50% 56%" alt=""></span>
+          <span class="pcard__img"><img src="assets/ifqm-dwm.jpg" style="object-position: 50% 50%" alt=""></span>
           <span class="pcard__body"><span class="pcard__cat">Manufacturing</span><span class="pcard__title">IFQM DWM</span></span>
           <span class="pcard__go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
         <a class="pcard" href="./#case-jobs-connect" style="--i:2">
           <span class="pcard__corner">03</span>
-          <span class="pcard__img"><img src="assets/jobs-connect.jpg" style="object-position: 50% 52%" alt=""></span>
+          <span class="pcard__img"><img src="assets/jobs-connect.jpg" style="object-position: 62% 50%" alt=""></span>
           <span class="pcard__body"><span class="pcard__cat">Hiring &amp; skilling</span><span class="pcard__title">Jobs Connect</span></span>
           <span class="pcard__go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
         <a class="pcard" href="./#case-kickstart" style="--i:3">
           <span class="pcard__corner">04</span>
-          <span class="pcard__img"><img src="assets/kickstart.jpg" style="object-position: 50% 76%" alt=""></span>
+          <span class="pcard__img"><img src="assets/kickstart.jpg" style="object-position: 36% 50%" alt=""></span>
           <span class="pcard__body"><span class="pcard__cat">Health</span><span class="pcard__title">KickStart</span></span>
           <span class="pcard__go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Tejaswaroop TS favicon</title>
+  <desc id="desc">Cream circular TS monogram on a charcoal background with an orange accent.</desc>
+  <rect width="512" height="512" rx="112" fill="#0B0B0B"/>
+  <circle cx="256" cy="256" r="160" fill="#F4F0E8"/>
+  <path d="M158 184h196v46h-71v142h-54V230h-71v-46Z" fill="#0B0B0B"/>
+  <path d="M302 277c0-29 22-50 57-50 27 0 48 12 61 25l-30 34c-8-8-18-14-30-14-7 0-11 3-11 8 0 7 9 10 24 16 29 11 53 25 53 59 0 33-25 54-64 54-29 0-54-11-73-31l31-35c13 14 27 20 42 20 8 0 13-3 13-9 0-7-9-11-25-17-28-10-48-24-48-60Z" fill="#0B0B0B"/>
+  <circle cx="384" cy="128" r="24" fill="#FF633D"/>
+</svg>
