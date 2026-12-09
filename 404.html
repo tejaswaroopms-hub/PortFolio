@@ -9,8 +9,16 @@
   // Site root: on GitHub Pages project sites (user.github.io/Repo/) it's the first path segment.
   // A <base> makes every link and image below resolve from the root, however deep the broken URL is.
   (function () {
-    var seg = location.pathname.split('/').filter(Boolean)[0];
-    var base = (/\.github\.io$/.test(location.hostname) && seg) ? '/' + seg + '/' : '/';
+    var path = location.pathname;
+    var base = '/';
+    if (/\.github\.io$/.test(location.hostname)) {
+      var seg = path.split('/').filter(Boolean)[0];
+      base = seg ? '/' + seg + '/' : '/';
+    } else if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      var marker = '/tejaswaroop-portfolio/';
+      var at = path.indexOf(marker);
+      base = at >= 0 ? path.slice(0, at) + marker : '/';
+    }
     document.write('<base href="' + base + '">');
     var t = null;
     try { t = localStorage.getItem('ts-theme'); } catch (e) {}
@@ -49,7 +57,7 @@
   a { color: inherit; }
   a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 
-  .page { position: relative; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  .page { position: relative; height: 100vh; height: 100dvh; min-height: 520px; display: flex; flex-direction: column; overflow: hidden; }
   .dots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
   .page > *:not(.dots) { position: relative; z-index: 1; }
 
@@ -71,20 +79,21 @@
   [data-theme="dark"] .theme-toggle .icon-moon { opacity: 0; transform: rotate(90deg) scale(.4); }
   .theme-toggle:active { transform: scale(.82); }
 
-  /* ---------- Main: same layout as the hero ---------- */
-  main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; align-items: center; gap: clamp(36px, 4vw, 56px); padding: clamp(112px, 10vw, 140px) var(--pad-x) clamp(40px, 5vw, 72px); }
-  @media (min-width: 1100px) { main { grid-template-columns: minmax(0, 1fr) clamp(420px, 36vw, 600px); } }
-  .copy { display: flex; flex-direction: column; gap: clamp(22px, 2.8vw, 36px); min-width: 0; }
-  .intro { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+  /* ---------- Main: one centred column (404, message, button) ---------- */
+  main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; align-items: center; gap: clamp(36px, 4vw, 56px); padding: 32px var(--pad-x); min-height: 0; }
+  main { justify-items: center; text-align: center; }
+  .copy { display: flex; flex-direction: column; align-items: center; gap: clamp(22px, 2.8vw, 36px); min-width: 0; width: 100%; max-width: 1000px; }
+  .intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 22px; }
   .role { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .role__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2.2s infinite; }
-  .hello { position: relative; font-family: var(--font-serif); font-style: italic; font-size: clamp(24px, 2.2vw, 32px); line-height: 1; }
+  .hello { position: relative; font-family: var(--font-serif); font-style: italic; font-size: clamp(18px, 1.6vw, 22px); line-height: 1; }
   .hello svg { position: absolute; left: 34%; bottom: -12px; width: 66%; height: 12px; overflow: visible; }
   .hello path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 420; animation: draw 1.6s .7s cubic-bezier(.65, 0, .35, 1) both; }
 
-  .headline { margin: 0; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(40px, 6.2vw, 96px); line-height: .9; letter-spacing: -.005em; font-stretch: 75%; }
+  .headline { margin: 0; display: flex; flex-direction: column; align-items: center; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(24px, 2.6vw, 38px); line-height: .95; letter-spacing: -.005em; font-stretch: 75%; }
+  .big404 { display: block; margin-bottom: .12em; font-size: clamp(130px, min(22vw, 34vh), 320px); line-height: .8; letter-spacing: .06em; padding-left: .06em; color: var(--accent); animation: pop 1s var(--ease-out) both; }
   .line { display: block; overflow: hidden; padding-bottom: .04em; }
-  .line > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .06em .18em; animation: rise 1s var(--ease-out) both; }
+  .line > span { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .06em .18em; animation: rise 1s var(--ease-out) both; }
   .line:nth-child(1) > span { animation-delay: .15s; }
   .line:nth-child(2) > span { animation-delay: .27s; }
   .line:nth-child(3) > span { animation-delay: .39s; }
@@ -92,46 +101,24 @@
   .lost { font-family: var(--font-serif); font-style: italic; font-weight: 400; text-transform: none; font-size: 1.04em; letter-spacing: -.01em; color: var(--accent); }
   .star { width: .46em; height: .46em; color: var(--accent); animation: spin 14s linear infinite; }
 
-  .details { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; animation: fade .9s .55s var(--ease-out) both; }
-  .pitch { margin: 0; max-width: 520px; font-size: 17px; line-height: 1.6; color: var(--muted); }
+  .details { display: flex; flex-direction: column; align-items: center; gap: 22px; animation: fade .9s .55s var(--ease-out) both; }
+  .pitch { margin: 0 auto; max-width: 540px; font-size: 17px; line-height: 1.6; color: var(--muted); }
   .pitch code { font-family: var(--font-mono); font-size: .85em; color: var(--ink); word-break: break-all; }
-  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 500; transition: transform .25s ease; }
   .btn:hover { transform: translateY(-2px); }
   .btn--primary { background: var(--ink); color: var(--bg); }
   .btn--ghost { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
   .btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 3px; }
 
-  /* ---------- Deck: same shuffling case-study cards as the hero ---------- */
-  .side { position: relative; animation: fade .9s .7s var(--ease-out) both; }
-  .side__label { display: block; margin-bottom: 8px; text-align: center; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .deck { --cw: min(clamp(260px, 24vw, 360px), calc((100vh - 230px) / 1.4)); position: relative; height: calc(var(--cw) * 1.4 + 90px); }
-  .deck__bg { position: absolute; left: 50%; top: 46%; translate: -50% -50%; font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: calc(var(--cw) * 1.25); line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--line); pointer-events: none; user-select: none; }
-  .pcard { --p: var(--i); position: absolute; left: 50%; bottom: 24px; z-index: calc(10 - var(--p)); width: var(--cw); aspect-ratio: 5 / 7; display: flex; flex-direction: column; gap: 8px; padding: 9px 9px 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: 0 24px 48px -26px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.06); transform-origin: 50% 100%; transform: translateX(calc(-50% - 24px + var(--p) * 16px)) translateY(calc(var(--p) * -14px)) rotate(calc(var(--p) * 3.5deg)) scale(calc(1 - var(--p) * .05)); transition: transform .75s cubic-bezier(.65, 0, .25, 1), box-shadow .4s ease, filter .6s ease, translate .4s var(--ease-out); }
-  .pcard:not(.is-front) { filter: brightness(.94); }
-  [data-theme="dark"] .pcard:not(.is-front) { filter: brightness(.8); }
-  .pcard.is-out { z-index: 20; transform: translateX(-135%) translateY(16px) rotate(-14deg); transition-duration: .45s; }
-  .pcard:hover { translate: 0 -8px; box-shadow: 0 36px 60px -28px rgba(0,0,0,.6); }
-  .pcard:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent), 0 36px 60px -28px rgba(0,0,0,.6); }
-  .pcard__corner { position: absolute; z-index: 2; top: 16px; left: 16px; padding: 4px 8px; border-radius: 999px; background: rgba(14,14,13,.72); color: #F2EFE9; font: 500 10.5px/1 var(--font-mono); letter-spacing: .1em; }
-  .pcard__img { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; border-radius: 10px; background: var(--tint); }
-  .pcard__img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
-  .pcard:hover .pcard__img img { transform: scale(1.06); }
-  .pcard__body { display: flex; flex-direction: column; gap: 4px; padding: 0 4px; }
-  .pcard__cat { font: 500 10px/1.2 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .pcard__title { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; text-transform: uppercase; font-size: clamp(20px, 1.7vw, 26px); line-height: 1; }
-  .pcard__go { position: absolute; right: 14px; bottom: 14px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--bg); opacity: 0; transform: scale(.6); transition: opacity .3s ease, transform .4s var(--ease-out); }
-  .pcard:hover .pcard__go, .pcard:focus-visible .pcard__go { opacity: 1; transform: none; }
 
   /* ---------- Foot (same as the hero) ---------- */
-  .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 var(--pad-x) 22px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .foot { display: flex; align-items: center; justify-content: space-between; text-align: center; gap: 16px; padding: 0 var(--pad-x) 22px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
-  @media (max-width: 1099px) { .side { max-width: 520px; width: 100%; margin: 0 auto; } }
+
   @media (max-width: 900px) { .nav__links, .nav__resume { display: none; } }
   @media (max-width: 640px) {
     .nav { padding-top: 14px; padding-bottom: 14px; }
-    .deck { --cw: min(66vw, 300px); }
-    .pcard.is-out { transform: translateX(-115%) translateY(16px) rotate(-12deg); }
     .foot > span:nth-child(2) { display: none; }
     .btn { height: 48px; padding: 0 20px; }
   }
@@ -139,6 +126,7 @@
   @keyframes rise { from { transform: translateY(105%); } to { transform: translateY(0); } }
   @keyframes fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
   @keyframes draw { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -147,20 +135,6 @@
 <body>
 <div class="page">
   <canvas class="dots" aria-hidden="true"></canvas>
-
-  <header class="nav">
-    <a class="brand" href="./" aria-label="Tejaswaroop, home"><img class="brand__mark" src="assets/logo.svg" alt="" width="40" height="40"><span class="brand__name">Tejaswaroop</span></a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="./#about">About</a><a href="./#projects">Work</a><a href="./#skills">Skills</a><a href="./#tools">Tools</a><a href="./#ai">AI</a><a href="./#contact">Contact</a>
-    </nav>
-    <div class="nav__right">
-      <a class="nav__resume" href="Tejaswaroop-Resume.pdf" target="_blank" rel="noopener">Resume <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-      <button class="theme-toggle" type="button" aria-label="Switch theme">
-        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.3 9.3 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8z"/><path fill="currentColor" d="M16.5 3.2l.55 1.5 1.5.55-1.5.55-.55 1.5-.55-1.5-1.5-.55 1.5-.55z"/></svg>
-        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.2v2"/><path d="M12 19.8v2"/><path d="M2.2 12h2"/><path d="M19.8 12h2"/><path d="M5.1 5.1l1.4 1.4"/><path d="M17.5 17.5l1.4 1.4"/><path d="M5.1 18.9l1.4-1.4"/><path d="M17.5 6.5l1.4-1.4"/></g></svg>
-      </button>
-    </div>
-  </header>
 
   <main>
     <div class="copy">
@@ -171,54 +145,22 @@
         </span>
       </div>
 
-      <h1 class="headline" aria-label="This page took a wrong turn. Let's get you back.">
-        <span class="line" aria-hidden="true"><span>This page <span class="code">404</span></span></span>
-        <span class="line" aria-hidden="true"><span>took a wrong turn.</span></span>
+      <h1 class="headline" aria-label="404. This page took a wrong turn. Let's get you back.">
+        <span class="big404" aria-hidden="true">404</span>
+        <span class="line" aria-hidden="true"><span>This page took a wrong turn.</span></span>
         <span class="line" aria-hidden="true"><span>let’s get you <span class="lost">back.</span>
           <svg class="star" viewBox="0 0 40 40" aria-hidden="true"><g stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M20 3v34"/><path d="M3 20h34"/><path d="M8 8l24 24"/><path d="M32 8 8 32"/></g></svg>
         </span></span>
       </h1>
 
       <div class="details">
-        <p class="pitch">Nothing lives at <code id="path"></code>. The link may be broken or the page has moved. Pick a case study, or head back to the homepage.</p>
+        <p class="pitch">Nothing lives at <code id="path"></code>. The link may be broken or the page has moved. Head back to the homepage to keep exploring.</p>
         <div class="ctas">
           <a class="btn btn--primary" href="./">Back to homepage
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          <a class="btn btn--ghost" href="./#projects">View selected work</a>
-        </div>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="1.8"/></svg></a>        </div>
       </div>
     </div>
 
-    <div class="side">
-      <span class="side__label">Maybe you were looking for</span>
-      <nav class="deck" aria-label="Case studies">
-        <span class="deck__bg" aria-hidden="true">404</span>
-        <a class="pcard is-front" href="./#case-nyaytech" style="--i:0">
-          <span class="pcard__corner">01</span>
-          <span class="pcard__img"><img src="assets/nyaytech.jpg" style="object-position: 56% 50%" alt=""></span>
-          <span class="pcard__body"><span class="pcard__cat">Legal tech</span><span class="pcard__title">NyayTech</span></span>
-          <span class="pcard__go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        </a>
-        <a class="pcard" href="./#case-ifqm-dwm" style="--i:1">
-          <span class="pcard__corner">02</span>
-          <span class="pcard__img"><img src="assets/ifqm-dwm.jpg" style="object-position: 50% 50%" alt=""></span>
-          <span class="pcard__body"><span class="pcard__cat">Manufacturing</span><span class="pcard__title">IFQM DWM</span></span>
-          <span class="pcard__go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        </a>
-        <a class="pcard" href="./#case-jobs-connect" style="--i:2">
-          <span class="pcard__corner">03</span>
-          <span class="pcard__img"><img src="assets/jobs-connect.jpg" style="object-position: 62% 50%" alt=""></span>
-          <span class="pcard__body"><span class="pcard__cat">Hiring &amp; skilling</span><span class="pcard__title">Jobs Connect</span></span>
-          <span class="pcard__go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        </a>
-        <a class="pcard" href="./#case-kickstart" style="--i:3">
-          <span class="pcard__corner">04</span>
-          <span class="pcard__img"><img src="assets/kickstart.jpg" style="object-position: 36% 50%" alt=""></span>
-          <span class="pcard__body"><span class="pcard__cat">Health</span><span class="pcard__title">KickStart</span></span>
-          <span class="pcard__go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        </a>
-      </nav>
-    </div>
   </main>
 
   <div class="foot" aria-hidden="true"><span>Bengaluru, India</span><span>Error 404 · Page not found</span><span>© 2026</span></div>
@@ -230,11 +172,11 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('path').textContent = location.pathname;
 
-  /* theme toggle: shares the saved choice with the main site */
-  document.querySelector('.theme-toggle').addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('ts-theme', next); } catch (e) {}
+  /* theme follows the main site (saved choice, else the system setting), and stays in sync if it changes in another tab */
+  window.addEventListener('storage', (e) => { if (e.key === 'ts-theme' && e.newValue) root.setAttribute('data-theme', e.newValue); });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    let saved = null; try { saved = localStorage.getItem('ts-theme'); } catch (err) {}
+    if (!saved) root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
   });
 
   /* drifting dot field, like the hero */
@@ -263,29 +205,6 @@
   };
   resize(); window.addEventListener('resize', resize); requestAnimationFrame(paint);
 
-  /* the deck: front card swings out and tucks in at the back every ~2.6s */
-  const deck = document.querySelector('.deck');
-  const cards = [...deck.querySelectorAll('.pcard')];
-  let front = 0, paused = false, busy = false;
-  const place = () => cards.forEach((c, i) => {
-    const p = (i - front + cards.length) % cards.length;
-    c.style.setProperty('--p', p); c.classList.toggle('is-front', p === 0); c.tabIndex = p === 0 ? 0 : -1;
-  });
-  const shuffle = () => {
-    if (paused || busy || document.hidden) return;
-    busy = true;
-    const out = cards[front];
-    out.classList.add('is-out');
-    setTimeout(() => { front = (front + 1) % cards.length; place(); out.classList.remove('is-out'); setTimeout(() => { busy = false; }, 750); }, 450);
-  };
-  place();
-  if (!reduceMotion) {
-    setTimeout(() => { shuffle(); setInterval(shuffle, 2600); }, 1600);
-    deck.addEventListener('pointerenter', () => { paused = true; });
-    deck.addEventListener('pointerleave', () => { paused = false; });
-    deck.addEventListener('focusin', () => { paused = true; });
-    deck.addEventListener('focusout', () => { paused = false; });
-  }
 })();
 </script>
 </body>
