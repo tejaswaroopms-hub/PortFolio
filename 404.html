@@ -29,10 +29,8 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg"><link rel="apple-touch-icon" href="assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  @font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-display: swap; font-weight: 800; font-stretch: 75%;
-    src: url("fonts/bricolage-grotesque-800-condensed.woff2") format("woff2"); }
 
   /* ---------- Same tokens as the portfolio ---------- */
   :root {
@@ -41,10 +39,10 @@
     --dot-rgb: 21, 21, 20; --dot-alpha: .42;
     --ease-out: cubic-bezier(.19, 1, .22, 1);
     --pad-x: clamp(20px, 4.4vw, 64px);
-    --font-display: 'Bricolage Grotesque', 'Arial Narrow', sans-serif;
-    --font-serif: "Instrument Serif", Georgia, serif;
-    --font-sans: "Inter", system-ui, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --font-serif: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --font-sans: "DM Sans", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   }
   [data-theme="dark"] {
     --bg: #0E0E0D; --surface: #1A1A18; --ink: #F2EFE9; --muted: #A6A29B;
@@ -86,7 +84,7 @@
   .intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 22px; }
   .role { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .role__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2.2s infinite; }
-  .hello { position: relative; font-family: var(--font-serif); font-style: italic; font-size: clamp(18px, 1.6vw, 22px); line-height: 1; }
+  .hello { position: relative; font-family: var(--font-serif); font-style: normal; font-size: clamp(18px, 1.6vw, 22px); line-height: 1; }
   .hello svg { position: absolute; left: 34%; bottom: -12px; width: 66%; height: 12px; overflow: visible; }
   .hello path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 420; animation: draw 1.6s .7s cubic-bezier(.65, 0, .35, 1) both; }
 
@@ -98,7 +96,7 @@
   .line:nth-child(2) > span { animation-delay: .27s; }
   .line:nth-child(3) > span { animation-delay: .39s; }
   .code { display: inline-flex; align-items: center; height: .74em; padding: 0 .2em; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-family: var(--font-mono); font-weight: 500; font-size: .36em; letter-spacing: .08em; color: var(--accent); text-transform: none; }
-  .lost { font-family: var(--font-serif); font-style: italic; font-weight: 400; text-transform: none; font-size: 1.04em; letter-spacing: -.01em; color: var(--accent); }
+  .lost { font-family: var(--font-serif); font-style: normal; font-weight: 400; font-size: 1.04em; letter-spacing: -.01em; color: var(--accent); }
   .star { width: .46em; height: .46em; color: var(--accent); animation: spin 14s linear infinite; }
 
   .details { display: flex; flex-direction: column; align-items: center; gap: 22px; animation: fade .9s .55s var(--ease-out) both; }
